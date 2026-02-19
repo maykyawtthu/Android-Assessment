@@ -78,7 +78,7 @@ class AppFlowTest {
         // "resource-name" property, so we find them with By.res().
         //
         val passwordField = device.wait(
-            Until.findObject(By.res(TARGET_PACKAGE, TAG_PASSWORD_FIELD)),
+            Until.findObject(By.res(TAG_PASSWORD_FIELD)),
             UI_TIMEOUT
         )
         assertNotNull("Password field not found", passwordField)
@@ -86,26 +86,26 @@ class AppFlowTest {
         passwordField.text = PASSWORD          // types via the IME
 
         val loginButton = device.wait(
-            Until.findObject(By.res(TARGET_PACKAGE, TAG_LOGIN_BUTTON)),
+            Until.findObject(By.res(TAG_LOGIN_BUTTON)),
             UI_TIMEOUT
         )
         assertNotNull("Login button not found", loginButton)
         loginButton.click()
 
         // ── 3. Text Check screen ─────────────────────────────────────────────
-        device.wait(Until.hasObject(By.res(TARGET_PACKAGE, TAG_BTN_TEST_TEXT)), UI_TIMEOUT)
+        device.wait(Until.hasObject(By.res(TAG_BTN_TEST_TEXT)), UI_TIMEOUT)
 
-        val contentNode = device.findObject(By.res(TARGET_PACKAGE, TAG_CONTENT_TEXT))
+        val contentNode = device.findObject(By.res(TAG_CONTENT_TEXT))
         val isTestText1Present = contentNode?.text?.equals(EXPECTED_TEXT, ignoreCase = true) == true
 
         if (isTestText1Present) {
             // "test text 1" found → click "Test text" → go to PIN page
-            val btnTestText = device.findObject(By.res(TARGET_PACKAGE, TAG_BTN_TEST_TEXT))
+            val btnTestText = device.findObject(By.res(TAG_BTN_TEST_TEXT))
             assertNotNull("'Test text' button not found", btnTestText)
             btnTestText.click()
         } else {
             // Text not found → click "Not test text" → exit app
-            val btnNotTestText = device.findObject(By.res(TARGET_PACKAGE, TAG_BTN_NOT_TEST))
+            val btnNotTestText = device.findObject(By.res(TAG_BTN_NOT_TEST))
             assertNotNull("'Not test text' button not found", btnNotTestText)
             btnNotTestText.click()
             return   // flow ends here
@@ -113,7 +113,7 @@ class AppFlowTest {
 
         // ── 4. PIN screen ────────────────────────────────────────────────────
         val pinField = device.wait(
-            Until.findObject(By.res(TARGET_PACKAGE, TAG_PIN_FIELD)),
+            Until.findObject(By.res(TAG_PIN_FIELD)),
             UI_TIMEOUT
         )
         assertNotNull("PIN field not found", pinField)
